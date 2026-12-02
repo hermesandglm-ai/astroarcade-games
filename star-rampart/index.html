@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Star Rampart — Free Alien Shooter Game (itch.io build)</title>
+<style>
+:root{--cyan:#00f0ff;--font-display:'Orbitron','Segoe UI',sans-serif;--card-border:rgba(0,240,255,.2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#05060f;color:#eaf6ff;
+  font-family:'Inter','Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:12px}
+.pill{background:rgba(5,6,15,.65);border:1px solid rgba(0,240,255,.25);border-radius:999px;padding:6px 14px;
+  font-size:.78rem;letter-spacing:1.5px;color:var(--cyan);display:inline-flex;align-items:center;gap:4px}
+.pill-label{opacity:.75}
+.btn{display:inline-block;padding:12px 26px;border-radius:12px;text-decoration:none;font-weight:600;cursor:pointer;
+  border:1px solid rgba(120,200,255,.4);font-family:inherit;font-size:1rem;color:#eaf6ff;background:rgba(15,30,55,.7)}
+.btn-primary{background:linear-gradient(90deg,#2f81f7,#1a5fd0);border:none}
+.btn-ghost{border-color:var(--card-border);color:var(--cyan);background:rgba(0,240,255,.05)}
+.btn:hover{transform:translateY(-1px)}
+.si-frame{max-width:720px;width:100%;margin:0 auto;text-align:center;padding:18px 12px;border-radius:16px;
+  background:rgba(10,18,38,.55);border:1px solid rgba(120,200,255,.22)}
+.si-hud{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+#si-canvas{width:100%;height:auto;display:block;border-radius:10px;background:#060a18;
+  border:1px solid rgba(120,200,255,.25);touch-action:none}
+.si-status{min-height:1.5em;color:#7dffb2;font-weight:600;font-size:.95rem;margin-top:10px}
+.si-touch{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.si-touch button{min-width:44px;min-height:44px;padding:12px 20px;font-size:1.05rem;border-radius:12px;
+  border:1px solid rgba(120,200,255,.4);background:rgba(15,30,55,.7);color:#eaf6ff;cursor:pointer;
+  touch-action:manipulation;font-family:inherit}
+.si-touch button:focus-visible{box-shadow:0 0 0 3px rgba(95,212,255,.65)}
+.si-touch .si-fire{border-color:rgba(255,120,140,.5);color:#ffb3c0}
+@media (pointer:coarse){.si-touch button{min-width:64px;min-height:64px;padding:14px 24px}}
+.si-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.game-note{color:#9db4d0;font-size:.88rem;margin-top:12px}
+.pill b{color:#fff}
+</style>
+</head>
+<body>
+  <div class="si-frame" id="si-game">
+    <div class="si-hud" role="group" aria-label="Star Rampart game status">
+      <span class="pill" aria-live="polite" aria-atomic="true"><span class="pill-label">SCORE </span><b id="si-score">0</b></span>
+      <span class="pill"><span class="pill-label">WAVE </span><b id="si-wave">1</b></span>
+      <span class="pill"><span class="pill-label">LIVES </span><b id="si-lives">3</b></span>
+      <span class="pill"><span class="pill-label">BEST </span><b id="si-best">0</b></span>
+    </div>
+    <canvas id="si-canvas" width="720" height="560" aria-label="Star Rampart game area: invaders descend while you move the ship and fire upward"></canvas>
+    <div class="si-status" id="si-status" role="status" aria-live="polite">Press Start Game to defend the sector.</div>
+    <div class="si-touch">
+      <button type="button" id="si-left" aria-label="Move ship left">&#9664; LEFT</button>
+      <button type="button" id="si-fire" class="si-fire" aria-label="Fire the ship cannon">&#128293; FIRE</button>
+      <button type="button" id="si-right" aria-label="Move ship right">RIGHT &#9654;</button>
+    </div>
+    <div class="si-actions">
+      <button type="button" id="si-start" class="btn btn-primary">&#9654; Start Game</button>
+      <button type="button" id="si-pause" class="btn btn-ghost">&#9208; Pause (P)</button>
+    </div>
+    <p class="game-note">Keyboard: &#8592; &#8594; or A/D to move &middot; Space to fire &middot; P to pause &middot; Enter to restart after a game over. On touch screens, use the &#9664; &#128293; &#9654; buttons. You can fire only two shots at a time &mdash; accuracy beats spamming.</p>
+    <p class="game-note">Official page: <a href="https://astroarcade.online/star-rampart" style="color:var(--cyan)">astroarcade.online/star-rampart</a> &middot; by <b>AstroArcade</b></p>
+  </div>
+  <script src="star-rampart.js"></script>
+</body>
+</html>
